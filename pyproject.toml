@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-rl"
+version = "0.1.0"
+description = "Portfolio Optimization via Deep RL — PPO/SAC vs Markowitz with transaction costs"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scipy",
+  "scikit-learn>=1.4",
+  "matplotlib",
+  "seaborn",
+  "cvxpy>=1.4",
+  "gymnasium>=0.29",
+  "stable-baselines3>=2.3",
+  "joblib",
+  "pyarrow",
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+  "mlflow",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "httpx",
+  "ruff",
+  "jupyterlab",
+  "nbformat",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
